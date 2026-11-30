@@ -226,6 +226,8 @@ footer.tx-foot{background:var(--mist);border-top:0;padding:64px 0 36px;font-fami
 .tx-fbottom{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-strong);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .tx-fbottom a{color:var(--muted);text-decoration:none;margin-right:16px}
 .tx-fbottom span a{margin:0}
+/* Social icon links (footer + contact), 2026-11-30 */
+.tx-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tx-social a,.fcols .tx-social a,.tx-fcols .tx-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;margin:0;border-radius:50%;border:1px solid var(--line-strong,#D2D2D7);background:#fff;color:var(--muted,var(--mute,#6E6E73));text-decoration:none;transition:color .15s,border-color .15s}.tx-social a:hover,.tx-social a:focus-visible,.fcols .tx-social a:hover,.tx-fcols .tx-social a:hover{color:var(--ink,#1D1D1F);border-color:var(--ink,#1D1D1F)}
 @media (max-width:980px){
   .tx-nav,.tx-login{display:none}
   .tx-menu-btn{display:inline-flex}
