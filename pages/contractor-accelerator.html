@@ -234,50 +234,45 @@
 
 <!-- ── Value Ladder / CTA ── -->
 <section class="section section-light" style="border-top:1px solid var(--border);">
+  <style>
+    .ga-head{max-width:720px;margin:0 auto;text-align:center}
+    .ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:2.5rem auto 0}
+    .ga-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;text-align:left}
+    .ga-card.ga-top{border-color:rgba(29,29,31,0.3)}
+    .ga-card .ladder-badge{align-self:flex-start}
+    .ga-card .ga-t{font-size:1.05rem;font-weight:800;color:var(--slate)}
+    .ga-card .ga-d{font-size:0.85rem;color:var(--text2);line-height:1.5}
+    .ga-card .ga-go{margin-top:auto;padding-top:8px;font-size:0.85rem;font-weight:800;white-space:nowrap}
+    .ga-note{text-align:center;font-size:0.8rem;color:var(--text2);margin-top:1.5rem}
+    @media (max-width:860px){.ga-grid{grid-template-columns:1fr;max-width:520px}}
+  </style>
   <div class="container">
-    <div class="split" style="align-items:center;">
-      <div>
-        <span class="label">How to Get Started</span>
-        <h2 style="margin-bottom:1rem;">Start With a Free<br/>Strategy Session</h2>
-        <p style="margin-bottom:2rem;">Book a free strategy session. No pitch — just your numbers. You'll know in 20 minutes if this program is right for you. If it is, we'll talk about next steps. If it's not, you'll still leave with clarity on exactly where your revenue is leaking.</p>
-
-        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;">
-          <div class="ladder-step">
-            <span class="ladder-badge lb-free">Free</span>
-            <div style="flex:1;">
-              <div style="font-size:0.9rem;font-weight:800;color:var(--slate);">Contractor Strategy Session</div>
-              <div style="font-size:0.75rem;color:var(--text2);margin-top:2px;">20 minutes. Your numbers. No pitch. No obligation.</div>
-            </div>
-            <a href="/apply.html" style="font-size:0.78rem;font-weight:800;color:var(--red);white-space:nowrap;">Book →</a>
-          </div>
-          <div class="ladder-step">
-            <span class="ladder-badge lb-paid">$497/mo</span>
-            <div style="flex:1;">
-              <div style="font-size:0.9rem;font-weight:800;color:var(--slate);">MAT Growth</div>
-              <div style="font-size:0.75rem;color:var(--text2);margin-top:2px;">Start tracking your pipeline and activity today.</div>
-            </div>
-            <a href="https://massiveactiontracker.com/" style="font-size:0.78rem;font-weight:800;color:#2563EB;white-space:nowrap;">Try It →</a>
-          </div>
-          <div class="ladder-step" style="border-color:rgba(29,29,31,0.3);">
-            <span class="ladder-badge lb-apply">Apply</span>
-            <div style="flex:1;">
-              <div style="font-size:0.9rem;font-weight:800;color:var(--slate);">90-Day Contractor Accelerator</div>
-              <div style="font-size:0.75rem;color:var(--text2);margin-top:2px;">1-on-1 coaching · MAT setup · Asa AI · 30-day guarantee. <span style="color:var(--red);font-weight:700;">Limited spots.</span></div>
-            </div>
-            <a href="/apply.html" style="font-size:0.78rem;font-weight:800;color:var(--red);white-space:nowrap;">Apply →</a>
-          </div>
-        </div>
-        <p style="font-size:0.78rem;color:var(--text2);">Investment for the Accelerator is discussed on your Strategy Session call.</p>
+    <div class="ga-head">
+      <span class="label">How to Get Started</span>
+      <h2 style="margin-bottom:1rem;">Start With a Free<br/>Strategy Session</h2>
+      <p>Book a free strategy session. No pitch — just your numbers. You'll know in 20 minutes if this program is right for you. If it is, we'll talk about next steps. If it's not, you'll still leave with clarity on exactly where your revenue is leaking.</p>
+    </div>
+    <div class="ga-grid">
+      <div class="ga-card">
+        <span class="ladder-badge lb-free">Free</span>
+        <div class="ga-t">Contractor Strategy Session</div>
+        <div class="ga-d">20 minutes. Your numbers. No pitch. No obligation.</div>
+        <a class="ga-go" href="/apply.html" style="color:var(--red);">Book →</a>
       </div>
-
-      <div class="don-photo" style="max-width:400px;">
-        <img src="../images/don_warm.png" alt="Don Smith — Business Coach" style="object-position:top center;" />
-        <div class="don-photo-badge">
-          <div class="name">Don Smith</div>
-          <div class="title">Business Coach · TrueXpanse</div>
-        </div>
+      <div class="ga-card">
+        <span class="ladder-badge lb-paid">$497/mo</span>
+        <div class="ga-t">MAT Growth</div>
+        <div class="ga-d">Start tracking your pipeline and activity today.</div>
+        <a class="ga-go" href="https://massiveactiontracker.com/" style="color:#2563EB;">Try It →</a>
+      </div>
+      <div class="ga-card ga-top">
+        <span class="ladder-badge lb-apply">Apply</span>
+        <div class="ga-t">90-Day Contractor Accelerator</div>
+        <div class="ga-d">1-on-1 coaching · MAT setup · Asa AI · 30-day guarantee. <span style="color:var(--red);font-weight:700;">Limited spots.</span></div>
+        <a class="ga-go" href="/apply.html" style="color:var(--red);">Apply →</a>
       </div>
     </div>
+    <p class="ga-note">Investment for the Accelerator is discussed on your Strategy Session call.</p>
   </div>
 </section>
 
