@@ -23,9 +23,6 @@
 
   <!-- Structured Data (preserved verbatim from live homepage — LocalBusiness + WebSite + Person + FAQPage) -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoObject","name":"I didn't write a single post this month: MAT Media Creation","description":"90 seconds inside the Massive Action Tracker: MAT learns your business, plans and writes the month in your voice, and schedules 27 posts across Facebook, Instagram and LinkedIn with one click.","thumbnailUrl":"https://truexpanse.com/images/home/mat-video-poster-b.jpg","uploadDate":"2026-11-30","duration":"PT1M30S","contentUrl":"https://truexpanse.com/video/mat-media-creation.mp4","embedUrl":"https://truexpanse.com/#mat-video","publisher":{"@id":"https://truexpanse.com/#business"}}
-  </script>
-  <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
@@ -430,40 +427,6 @@
     .menu-panel{display:none;border-top:1px solid #E8E8ED;background:#fff}
     .menu-panel a{display:block;padding:14px 20px;font-size:17px;font-weight:500;border-bottom:1px solid #F0F0F2}
     .site-header.open .menu-panel{display:block}
-    /* hero video + plans (2026-11-30) */
-    .hero-head{max-width:860px;margin:0 auto;text-align:center}
-    .hero-head .eyebrow.who{display:flex;align-items:center;justify-content:center;gap:12px}
-    .hero-video{position:relative;max-width:1080px;margin:56px auto 0}
-    .hero-video video{height:auto;object-fit:cover}
-    .hero-video video,.vcover{display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:#0b0b0d;box-shadow:0 30px 80px rgba(0,0,0,.18)}
-    .vcover{position:absolute;top:0;left:0;height:auto;border:0;padding:0;cursor:pointer;overflow:hidden}
-    .vcover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-    .vcover:hover img{transform:scale(1.015)}
-    .vplay{position:absolute;left:59.6%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;transition:transform .2s}
-    .vplay::after{content:"";margin-left:8px;border-left:30px solid #111;border-top:18px solid transparent;border-bottom:18px solid transparent}
-    .vcover:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
-    .vchip{position:absolute;left:20px;top:20px;background:rgba(0,0,0,.78);color:#fff;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
-    .hero-video figcaption{text-align:center;font-size:15px;color:var(--mute);margin-top:16px}
-    .hero-video.playing .vcover{display:none}
-    .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin-left:auto;margin-right:auto}
-    .plan{background:var(--grey);border-radius:var(--radius);padding:36px 34px;display:flex;flex-direction:column}
-    .plan.top{background:var(--black);color:#F5F5F7}
-    .pname{font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .plan.top .pill{background:#2C2C2E;color:#F5F5F7}
-    .price{font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:14px}
-    .price span{font-size:18px;font-weight:600;color:var(--mute);letter-spacing:0}
-    .plan.top .price span,.plan.top .pnote{color:#A1A1A6}
-    .pnote{font-size:15px;color:var(--mute);margin-top:8px}
-    .pcoach{font-size:17px;font-weight:600;margin:22px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
-    .plan.top .pcoach{border-color:#3A3A3C}
-    .plan .ticks{margin-bottom:28px}
-    .plan.top .ticks li{color:#D1D1D6}
-    .plan:not(.top) .ticks li{color:var(--ink2);border-color:var(--line)}
-    .plan:not(.top) .ticks li::before{color:var(--ink)}
-    .plan .btn{margin-top:auto;width:100%}
-    .plan.top .btn{background:#fff;color:var(--ink)}
-    .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line-strong,#D2D2D7)}
-    .micro.center{text-align:center;margin-top:28px}
     /* hero */
     .hero{padding-top:88px}
     .hero .cta{margin-top:34px}
@@ -542,7 +505,6 @@
       .tabs button{font-size:13px;padding:0 11px;height:36px}
     }
 
-    @media (max-width:760px){.plans{grid-template-columns:1fr}.hero-video{margin-top:40px}.hero-video video,.vcover{border-radius:16px}.vplay{width:64px;height:64px}.vplay::after{border-left-width:20px;border-top-width:12px;border-bottom-width:12px;margin-left:6px}.vchip{left:12px;top:12px;font-size:12px}.price{font-size:46px}}
   </style>
 </head>
 <body>
@@ -563,74 +525,20 @@
 </header>
 
 <main>
-<!-- 1 · centered · hero + MAT video -->
+<!-- 1 · split · hero -->
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-head">
+  <div class="wrap split">
+    <div>
       <p class="eyebrow who"><img class="ava" src="/images/home/don-ava.jpg" alt="" width="88" height="88">Don Smith · Business coach · Atascadero, California</p>
       <h1 data-edit="headline"><span class="l">Business coaching</span><span class="l g">that keeps score.</span></h1>
       <p class="say" data-edit="lede">I help owners get organized, stay consistent and grow their sales. Between our calls, MAT keeps score.</p>
       <div class="cta"><a class="btn" href="/strategy-session" data-edit="cta">Book a free strategy session</a></div>
       <p class="micro">Free 30-minute session · 35 years in sales and business</p>
     </div>
-    <figure class="hero-video" id="mat-video">
-      <video id="mat-video-el" preload="none" playsinline poster="/images/home/mat-video-poster-b.jpg" width="1600" height="900" aria-label="90-second video: how MAT plans, writes and schedules a month of marketing">
-        <source src="/video/mat-media-creation.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="vcover" aria-label="Play the 90-second MAT video">
-        <picture><source srcset="/images/home/mat-video-poster-b.webp" type="image/webp"><img src="/images/home/mat-video-poster-b.jpg" data-edit-img="mat-video-poster-home" alt="I didn't write a single post this month. 27 went out. Nine November posts made in MAT" width="1600" height="900" fetchpriority="high"></picture>
-        <span class="vplay" aria-hidden="true"></span>
-        <span class="vchip" aria-hidden="true">Watch · 1:30</span>
-      </button>
-      <figcaption>November in MAT: 14 pieces planned and written, 27 posts scheduled, one click from me.</figcaption>
+    <figure class="portrait">
+      <img src="/images/home/don-coach.jpg" data-edit-img="don-portrait-home" alt="Don Smith, business coach and founder of TrueXpanse" width="880" height="1202" fetchpriority="high">
+      <figcaption><b>Don Smith</b>Founder, TrueXpanse</figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- 1b · centered · plans (coaching + MAT) -->
-<section class="plans-sec" id="plans">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Coaching and MAT, one price</p>
-      <h2><span class="l">A coach, a scoreboard</span><span class="l g">and a marketing team.</span></h2>
-      <p class="say">Most owners don't need more motivation. They need someone keeping score, and the busywork off their desk. Every plan gives you both.</p>
-    </div>
-    <div class="row el">
-      <div class="card"><span class="tag">No more guessing →</span><h3>Coached by Don</h3><p>Group coaching built on your numbers, every week or every other week.</p></div>
-      <div class="card"><span class="tag">No more slipping →</span><h3>MAT keeps score</h3><p>Calls, pipeline, follow-ups and a daily score in one place.</p></div>
-      <div class="card"><span class="tag">No more blank page →</span><h3>Marketing, ready for your okay</h3><p>MAT learns your business, writes the month in your voice, and waits for one click.</p></div>
-    </div>
-    <div class="plans el">
-      <div class="plan">
-        <p class="pname">Growth</p>
-        <p class="price">$497<span>/mo</span></p>
-        <p class="pnote">or $4,970 a year, two months free</p>
-        <p class="pcoach">Group coaching with Don every other week</p>
-        <ul class="ticks">
-          <li>Today, Call Lists and end-of-day report</li>
-          <li>Pipeline, hot leads and follow-up</li>
-          <li>Your ratios and daily score</li>
-          <li>Asa, your assistant inside MAT</li>
-          <li>Autopilot builds tomorrow's list overnight</li>
-          <li>Marketing Studio: 60 Creates a month</li>
-        </ul>
-        <a class="btn ghost" href="https://massiveactiontracker.com/pricing">Start Growth</a>
-      </div>
-      <div class="plan top">
-        <p class="pname">Ultimate <span class="pill">The plan in the video</span></p>
-        <p class="price">$997<span>/mo</span></p>
-        <p class="pnote">Everything in Growth, plus:</p>
-        <p class="pcoach">Group coaching with Don every week</p>
-        <ul class="ticks">
-          <li>Media Creation included: the month planned, written, designed and scheduled</li>
-          <li>120 Creates a month</li>
-          <li>GHL customer system: texting, email, calendars, funnels, reviews</li>
-          <li>Done-with-you setup and onboarding</li>
-        </ul>
-        <a class="btn" href="https://massiveactiontracker.com/pricing">Start Ultimate</a>
-      </div>
-    </div>
-    <p class="micro center">Media Creation is a $297/mo add-on for Growth. Not sure which fits? <a href="/strategy-session">Book a free strategy session</a> and we'll pick together.</p>
   </div>
 </section>
 
@@ -643,7 +551,7 @@
     </div>
     <div class="row el">
       <div class="card"><span class="tag">Busy, not productive →</span><h3>Get organized</h3><p>A clear 90-day plan and a weekly rhythm.</p></div>
-      <div class="card"><span class="tag">Strong starts that fade →</span><h3>Stay accountable</h3><p>Group coaching with me, and MAT between calls.</p></div>
+      <div class="card"><span class="tag">Strong starts that fade →</span><h3>Stay accountable</h3><p>A call every week, and MAT between calls.</p></div>
       <div class="card"><span class="tag">Sales up and down →</span><h3>Use the tools</h3><p>MAT, my playbooks, and my team's services when needed.</p></div>
     </div>
   </div>
@@ -779,9 +687,5 @@ tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'
 <!-- First-party pageview beacon → MAT SEO page → Real Traffic (2026-08-31).
        Counts every visit, not just Google-search estimates. No cookies. -->
   <script>(function(){try{if(navigator.sendBeacon)navigator.sendBeacon('https://truexpansemat.com/api/site-visit',JSON.stringify({t:'a8ab882a77384721',p:location.pathname,s:location.search,r:document.referrer}))}catch(e){}})();</script>
-<script>
-(function(){var f=document.getElementById('mat-video'),v=document.getElementById('mat-video-el');if(!f||!v)return;
-f.querySelector('.vcover').addEventListener('click',function(){f.classList.add('playing');v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){});if(window.gtag)gtag('event','video_play',{video_title:'MAT Media Creation'});});})();
-</script>
 </body>
 </html>
