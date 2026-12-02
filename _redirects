@@ -14,3 +14,7 @@
 /index-old       /  301!
 /index-v2.html   /  301!
 /index-v2        /  301!
+
+# Short policy addresses (2026-12-01)
+/privacy  /pages/privacy.html  301
+/terms    /pages/terms.html    301
