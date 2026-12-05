@@ -69,13 +69,39 @@
     .gf-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:1.4rem;}
     .gf-microcopy{font-size:0.82rem;color:rgba(255,255,255,0.55);}
 
-    /* Hero image area (gracefully renders without cover-hero.jpg) */
-    .gf-hero-visual{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(145deg,#1b2d4f 0%,#000000 60%,#112236 100%);box-shadow:0 24px 64px rgba(0,0,0,0.4);}
-    .gf-hero-visual::before{content:"";position:absolute;inset:0;background-image:url('https://truexpanse.com/images/truexpanse-logo.png');background-size:38%;background-position:center;background-repeat:no-repeat;opacity:0.06;}
-    .gf-hero-visual.has-img{background-image:url('cover-hero.jpg');background-size:cover;background-position:center;}
-    .gf-hero-visual.has-img::before{display:none;}
-    .gf-hero-visual::after{content:"\201C GET FOUND \A WHERE YOUR CUSTOMERS \A ARE ALREADY LOOKING \201D";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,0.28);font-size:0.9rem;font-weight:700;letter-spacing:0.08em;text-align:center;white-space:pre-line;line-height:1.7;font-style:italic;width:80%;}
-    .gf-hero-visual.has-img::after{display:none;}
+    /* Hero visual: where customers look (Google, Instagram, email), built in HTML so every word is crisp */
+    .gf-hero-visual{position:relative;border-radius:24px;aspect-ratio:1/1;background:#F5F5F7;border:1px solid #E8E8ED;overflow:hidden;}
+    .gfv-phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:88%;aspect-ratio:9/18.5;background:#1D1D1F;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.18);}
+    .gfv-screen{width:100%;height:100%;background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;font-family:inherit;}
+    .gfv-notch{width:34%;height:16px;background:#1D1D1F;border-radius:0 0 12px 12px;margin:0 auto;}
+    .gfv-search{margin:12px 12px 8px;padding:8px 12px;border:1px solid #E8E8ED;border-radius:999px;font-size:.72rem;color:#1D1D1F;display:flex;gap:6px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+    .gfv-search i{width:10px;height:10px;border:2px solid #86868B;border-radius:50%;display:inline-block;flex-shrink:0;}
+    .gfv-tabs{display:flex;gap:12px;padding:0 14px 6px;font-size:.6rem;color:#86868B;border-bottom:1px solid #F0F0F3;}
+    .gfv-tabs b{color:#1D1D1F;border-bottom:2px solid #1D1D1F;padding-bottom:4px;}
+    .gfv-map{flex:0 0 24%;min-height:40px;background:linear-gradient(135deg,#EEF1EC 0%,#E6EAE4 100%);position:relative;}
+    .gfv-map::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 50%,transparent 50%),linear-gradient(0deg,transparent 58%,#fff 58%,#fff 62%,transparent 62%);opacity:.9;}
+    .gfv-pin{position:absolute;left:52%;top:30%;width:16px;height:16px;background:#1D1D1F;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 4px rgba(29,29,31,.12);}
+    .gfv-pin::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;background:#fff;border-radius:50%;}
+    .gfv-listing{padding:10px 14px;border-bottom:1px solid #F0F0F3;}
+    .gfv-listing .n{font-size:.8rem;font-weight:700;color:#1D1D1F;}
+    .gfv-listing .m{font-size:.62rem;color:#86868B;margin-top:2px;}
+    .gfv-listing .m em{font-style:normal;color:#1a7f37;font-weight:600;}
+    .gfv-btns{display:flex;gap:5px;margin-top:8px;}
+    .gfv-btns span{flex:1;text-align:center;font-size:.58rem;font-weight:600;padding:5px 0;border-radius:999px;border:1px solid #D2D2D7;color:#1D1D1F;}
+    .gfv-btns span:first-child{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    .gfv-dim{padding:10px 14px;}
+    .gfv-dim div{height:7px;background:#F0F0F3;border-radius:4px;margin-bottom:6px;}
+    .gfv-card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.12);border:1px solid #EDEDF0;font-size:.68rem;color:#1D1D1F;}
+    .gfv-card .k{font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#86868B;}
+    .gfv-ig{right:5%;top:8%;width:30%;padding:8px;}
+    .gfv-ig img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;margin-top:6px;}
+    .gfv-mail{left:4%;bottom:12%;width:38%;padding:10px 12px;}
+    .gfv-mail b{display:block;margin-top:4px;font-size:.72rem;}
+    .gfv-mail span{color:#86868B;}
+    .gfv-chip{left:4%;top:38%;padding:8px 12px;display:flex;align-items:center;gap:7px;font-weight:600;}
+    .gfv-chip i{width:8px;height:8px;border-radius:50%;background:#1a7f37;display:inline-block;}
+    @media (max-width:900px){.gfv-card{font-size:.62rem}.gfv-ig{width:32%}}
+    @media (max-width:600px){.gfv-chip,.gfv-mail{display:none}.gfv-ig{right:3%;top:5%;width:30%;padding:6px}}
 
     /* Promise / 9 deliverables */
     .gf-promise{background:var(--white);padding:90px 0;}
@@ -118,10 +144,17 @@
     .accent-strip{background:var(--white);padding:60px 0;}
     .accent-strip-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;}
     @media (max-width:900px){.accent-strip-grid{grid-template-columns:1fr;}}
-    .accent-strip-img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--light2);}
-    .accent-strip-img.has-img{background-image:url('desk-flatlay.jpg');background-size:cover;background-position:center;}
-    .accent-strip-img::after{content:"\201C What 'showing up everywhere' looks like in practice \201D";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(0,0,0,0.30);font-size:0.95rem;font-style:italic;text-align:center;width:75%;}
-    .accent-strip-img.has-img::after{display:none;}
+    .accent-strip-img{border-radius:16px;background:#F5F5F7;border:1px solid #E8E8ED;padding:22px;}
+    .gfw-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
+    .gfw-head b{font-size:1rem;color:#1D1D1F;}
+    .gfw-head span{font-size:.75rem;color:#86868B;}
+    .gfw-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #EDEDF0;border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+    .gfw-row:last-child{margin-bottom:0;}
+    .gfw-day{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#86868B;}
+    .gfw-what{font-size:.92rem;font-weight:600;color:#1D1D1F;line-height:1.3;}
+    .gfw-what small{display:block;font-weight:400;color:#6E6E73;font-size:.78rem;margin-top:2px;}
+    .gfw-st{font-size:.7rem;font-weight:600;color:#1a7f37;white-space:nowrap;}
+    .gfw-st.you{color:#1D1D1F;background:#F5F5F7;border-radius:999px;padding:3px 9px;}
     .accent-strip h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;margin-bottom:1rem;letter-spacing:-0.015em;}
     .accent-strip p{font-size:1.05rem;line-height:1.65;color:var(--text2);margin-bottom:0.9rem;}
 
@@ -194,7 +227,21 @@
         </div>
         <p class="gf-microcopy">No long-term contract &middot; 30-day deliver-or-pay-nothing guarantee &middot; Your numbers, no pitch</p>
       </div>
-      <div class="gf-hero-visual" id="hero-visual"></div>
+      <div class="gf-hero-visual" id="hero-visual" role="img" aria-label="A phone showing a Google search with the business listed first, next to a new Instagram post and an email landing in a customer's inbox">
+        <div class="gfv-phone"><div class="gfv-screen">
+          <div class="gfv-notch"></div>
+          <div class="gfv-search"><i></i>plumber near me</div>
+          <div class="gfv-tabs"><b>All</b><span>Maps</span><span>Images</span><span>News</span></div>
+          <div class="gfv-map"><span class="gfv-pin"></span></div>
+          <div class="gfv-listing"><div class="n">Your Business</div><div class="m">Plumber &middot; <em>Open now</em> &middot; Posted this week</div>
+            <div class="gfv-btns"><span>Call</span><span>Directions</span><span>Website</span></div></div>
+          <div class="gfv-dim"><div style="width:62%"></div><div style="width:88%"></div><div style="width:74%"></div></div>
+          <div class="gfv-dim"><div style="width:55%"></div><div style="width:80%"></div></div>
+        </div></div>
+        <div class="gfv-card gfv-chip"><i></i>Google profile updated</div>
+        <div class="gfv-card gfv-ig"><div class="k">Instagram &middot; new post</div><img src="https://ietshbhcugjtnwqnnptg.supabase.co/storage/v1/object/public/social-media/ZtwmNr-1778861442602-0.png" alt="" loading="eager" /></div>
+        <div class="gfv-card gfv-mail"><div class="k">Inbox &middot; 7:02 AM</div><b>This week's tip from Your Business</b><span>Delivered to your customer list</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -365,7 +412,14 @@ Your revenue has flatlined. The hustle that got you here is the very thing holdi
 <section class="accent-strip">
   <div class="container">
     <div class="accent-strip-grid">
-      <div class="accent-strip-img" id="accent-img"></div>
+      <div class="accent-strip-img" id="accent-img" role="img" aria-label="A week of marketing on a calendar, Monday to Friday">
+        <div class="gfw-head"><b>Your marketing this week</b><span>Done for you</span></div>
+        <div class="gfw-row"><span class="gfw-day">Mon</span><span class="gfw-what">Google Business post<small>Goes up first thing</small></span><span class="gfw-st">Posted</span></div>
+        <div class="gfw-row"><span class="gfw-day">Tue</span><span class="gfw-what">Facebook + Instagram<small>Same message, both feeds</small></span><span class="gfw-st">Posted</span></div>
+        <div class="gfw-row"><span class="gfw-day">Wed</span><span class="gfw-what">Email to your list<small>Lands in their inbox</small></span><span class="gfw-st">Sent</span></div>
+        <div class="gfw-row"><span class="gfw-day">Thu</span><span class="gfw-what">New review alert<small>A reply is drafted for you</small></span><span class="gfw-st you">One tap</span></div>
+        <div class="gfw-row"><span class="gfw-day">Fri</span><span class="gfw-what">Progress report<small>What worked this week</small></span><span class="gfw-st">Ready</span></div>
+      </div>
       <div>
         <div class="gf-section-eyebrow">How It Works In Practice</div>
         <h3>While you're on a job site, your marketing is on a calendar.</h3>
@@ -475,21 +529,6 @@ Your revenue has flatlined. The hustle that got you here is the very thing holdi
 
 <script src="../js/nav.js"></script>
 
-<!-- Smart fallback: detect Gemini images and switch to has-img class -->
-<script>
-(function(){
-  function checkAndApply(targetSelector, imageUrl) {
-    var el = document.querySelector(targetSelector);
-    if (!el) return;
-    var img = new Image();
-    img.onload = function(){ el.classList.add('has-img'); };
-    img.onerror = function(){ /* leave fallback in place */ };
-    img.src = imageUrl;
-  }
-  checkAndApply('#hero-visual', 'cover-hero.jpg');
-  checkAndApply('#accent-img', 'desk-flatlay.jpg');
-})();
-</script>
 
 <script>function toggleMenu(){var l=document.querySelector('.nav-links');if(!l)return;var o=l.style.display==='flex';l.style.display=o?'none':'flex';l.style.flexDirection='column';}</script>
   <!-- First-party pageview beacon → MAT SEO page → Real Traffic (2026-08-31).

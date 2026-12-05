@@ -247,6 +247,40 @@ export function applyToManifest(json: string, changes: Change[], posts: Post[] =
   }
 }
 
+// ---- See it before you approve (Don 2026-12-04) ----
+// ?cc_preview=<suggestion id> shows ONE pending wording change on the real page, highlighted, with a ribbon that
+// says it is a preview. Never cached, never indexed. The database only answers for a change on this same host.
+type Preview = { page_url: string; target: Target; after: string; view: string };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function loadPreview(id: string, host: string): Promise<Preview | null> {
+  if (!UUID.test(id)) return null;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/site_preview_change`, {
+      method: 'POST',
+      headers: { apikey: PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: id, p_host: host }),
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!r.ok) return null;
+    const rows = (await r.json()) as Preview[];
+    const p = Array.isArray(rows) ? rows[0] : null;
+    return p && typeof p.after === 'string' && typeof p.page_url === 'string' ? p : null;
+  } catch {
+    return null;
+  }
+}
+const PREVIEW_LABEL: Record<Target, string> = { headline: 'headline', lede: 'intro line', cta: 'main button', title: 'Google title', description: 'Google description' };
+export function previewRibbon(p: Preview): string {
+  const onPage = p.target === 'headline' || p.target === 'lede' || p.target === 'cta';
+  const sel = p.target === 'headline' ? 'h1[data-edit="headline"]' : p.target === 'lede' ? 'p[data-edit="lede"]' : 'a[data-edit="cta"]';
+  const what = onPage
+    ? `The new ${PREVIEW_LABEL[p.target]} is outlined in orange.`
+    : `Google shows this ${PREVIEW_LABEL[p.target]} in search results, not on the page: <b style="color:#fff">&ldquo;${esc(p.after.trim())}&rdquo;</b>`;
+  const style = onPage ? `<style>${sel}{outline:3px dashed #f59e0b!important;outline-offset:8px;border-radius:6px}</style>` : '';
+  const scroll = onPage ? `<script>addEventListener('load',function(){var e=document.querySelector('${sel}');if(e)e.scrollIntoView({block:'center'})})</script>` : '';
+  return `${style}<div id="cc-preview-ribbon" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1D1D1F;color:#e5e5ea;font:500 14px/1.45 system-ui,-apple-system,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center"><b style="color:#f59e0b;letter-spacing:.04em">PREVIEW ONLY &middot; NOT LIVE</b> &nbsp;This is how the page looks with the suggested ${PREVIEW_LABEL[p.target]}. ${what} Nothing on your site has changed. Close this tab and approve it in the Control Center.</div>${scroll}`;
+}
+
 const RIBBON = `<div id="cc-demo-ribbon" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0f172a;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span>Demo view: showing changes approved in the Demo workspace.</span><a href="?view=live" style="color:#fdba74;text-decoration:underline">Exit demo view</a></div>`;
 
 export default async (req: Request, context: Context) => {
@@ -303,7 +337,16 @@ export default async (req: Request, context: Context) => {
   if (isManifest) return new Response(applyToManifest(body, changes, posts, imgs), { status: 200, headers });
   if (isSitemap) return new Response(addToSitemap(body, posts), { status: 200, headers });
   if (isLlms) return new Response(addToLlms(body, posts), { status: 200, headers });
-  let { html } = applyToHtml(body, changes);
+  const previewId = isHtml ? url.searchParams.get('cc_preview') : null;
+  const preview = previewId ? await loadPreview(previewId, url.hostname) : null;
+  const showPreview = !!preview && samePage(preview.page_url, path);
+  let { html } = applyToHtml(body, showPreview ? [...changes, { ...preview!, published_at: '' }] : changes);
+  if (showPreview) {
+    html = html.replace('</body>', `${previewRibbon(preview!)}</body>`);
+    headers.set('cache-control', 'no-store');
+    headers.set('x-robots-tag', 'noindex, nofollow');
+    headers.set('x-cc-preview', '1');
+  }
   if (imgs.length) html = applyImages(html, imgs).html;
   if (cardPage) html = addCards(html, posts);
   if (view === 'demo') html = html.replace('</body>', `${RIBBON}</body>`);
