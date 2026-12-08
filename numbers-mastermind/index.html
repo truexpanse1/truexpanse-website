@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Know Your Numbers: a free 4-day live mastermind with Don Smith | TrueXpanse</title>
+<meta name="description" content="A free 4-day live mastermind with Don Smith. Find your five numbers, build a live scoreboard for your team, learn the marketing math, and forecast next month's revenue before it starts.">
+<link rel="canonical" href="https://truexpanse.com/numbers-mastermind">
+<meta property="og:title" content="Know Your Numbers: a free 4-day live mastermind">
+<meta property="og:description" content="Most owners only know the last number. Over four days, Don Smith builds with you the system he uses to track every number that matters. Free. Live.">
+<meta property="og:image" content="https://truexpanse.com/numbers-mastermind/poster.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/favicon-64.png">
+<!-- Built 2026-12-08 from Don's Ecamm video (Don: "put it into TrueXpanse as a landing page offer for a 4-week free
+     mastermind on knowing your numbers in business" → "Over 4 days is correct"). Sign-ups: Netlify form
+     "numbers-mastermind" → the site's submission webhook (Control Center website-lead) → a GHL contact tagged
+     form-numbers-mastermind + a Control Center lead. Look: the restrained own-brand style (white/grey/black, black
+     pill buttons, red only as an accent). -->
+<style>
+  :root{--ink:#0b0b0c;--soft:#4b5563;--muted:#6b7280;--line:#e5e7eb;--bg2:#f5f5f7;--red:#c8102e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;background:#fff}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:760px}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .wm{font-weight:900;letter-spacing:1.5px;font-size:19px;text-decoration:none}
+  .wm .x{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s ease,opacity .15s ease}
+  .btn:hover{opacity:.88;transform:translateY(-1px)}
+  .btn.lg{font-size:17px;padding:16px 30px}
+  section{padding:84px 0}
+  .center{text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .eyebrow .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+  h2{font-size:clamp(28px,4.2vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
+  .sub{font-size:clamp(18px,2.2vw,22px);color:var(--soft);max-width:640px;margin:18px auto 0}
+  .hero{padding:64px 0 40px}
+  .video{margin:40px auto 0;max-width:900px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+  .video video{display:block;width:100%;height:auto}
+  .cta-row{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .micro{font-size:14px;color:var(--muted)}
+  .gray{background:var(--bg2)}
+  .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center}
+  .step b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .step span{font-size:14px;color:var(--soft)}
+  .worth{margin-top:26px;font-size:18px;color:var(--soft)}
+  .worth b{color:var(--ink)}
+  .days{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+  .day{border:1px solid var(--line);border-radius:18px;padding:28px}
+  .day .n{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+  .day h3{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:8px 0 6px}
+  .day p{color:var(--soft);font-size:16px}
+  .who{list-style:none;margin:30px auto 0;max-width:620px;text-align:left}
+  .who li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:18px}
+  .who li:before{content:"";position:absolute;left:4px;top:20px;width:14px;height:8px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg)}
+  form{margin:34px auto 0;max-width:520px;display:grid;gap:12px;text-align:left}
+  label{font-size:13px;font-weight:700;color:var(--soft)}
+  input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid #d1d5db;border-radius:12px;background:#fff;margin-top:5px}
+  input:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .thanks{display:none;margin:34px auto 0;max-width:520px;border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center;background:#fff}
+  .thanks h3{font-size:24px;font-weight:800;margin-bottom:6px}
+  .hidden{display:none}
+  .faq{max-width:720px;margin:34px auto 0}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";float:right;color:var(--muted);font-weight:400}
+  .faq details[open] summary:after{content:"–"}
+  .faq p{color:var(--soft);margin-top:10px}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media (max-width:760px){
+    section{padding:60px 0}
+    .funnel{grid-template-columns:repeat(2,1fr)}
+    .days{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .hbar .btn{padding:10px 16px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="wm" href="/">TRUE<span class="x">X</span>PANSE</a>
+    <a href="#register" class="btn">Save my seat</a>
+  </div>
+</header>
+
+<section class="hero center">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Free · Live · 4 days</div>
+    <h1>Know your numbers.</h1>
+    <p class="sub">A free 4-day live mastermind with Don Smith. Build the exact system he uses to track every number that matters, then see next month's revenue before the month starts.</p>
+    <div class="video">
+      <video controls playsinline preload="metadata" poster="/numbers-mastermind/poster.jpg">
+        <source src="/numbers-mastermind/know-your-numbers.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="cta-row">
+      <a href="#register" class="btn lg">Register free</a>
+      <span class="micro">Free. Live. Four days.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gray center">
+  <div class="wrap">
+    <div class="eyebrow">Why it matters</div>
+    <h2>Most owners only know the last number.</h2>
+    <p class="sub">Revenue is the last number. The money was decided five numbers earlier. Here is Don's own business, tracked to the decimal.</p>
+    <div class="funnel">
+      <div class="step"><b>2,246</b><span>calls</span></div>
+      <div class="step"><b>1,147</b><span>conversations</span></div>
+      <div class="step"><b>101</b><span>appointments</span></div>
+      <div class="step"><b>18</b><span>new clients</span></div>
+    </div>
+    <p class="worth">Every conversation was worth about <b>$52</b>. Every appointment, nearly <b>$600</b>.</p>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <div class="eyebrow">The four days</div>
+    <h2>Four days. One system that runs.</h2>
+    <div class="days">
+      <div class="day"><div class="n">Day 1</div><h3>Find your five numbers</h3><p>The numbers that decide your revenue long before it shows up.</p></div>
+      <div class="day"><div class="n">Day 2</div><h3>Build your scoreboard</h3><p>Live, for the whole team. See who is producing and who is just busy.</p></div>
+      <div class="day"><div class="n">Day 3</div><h3>The marketing math</h3><p>What a lead, a conversation and an appointment are really worth to you.</p></div>
+      <div class="day"><div class="n">Day 4</div><h3>The forecast</h3><p>Next month's revenue, before the month even starts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gray center">
+  <div class="wrap narrow">
+    <div class="eyebrow">Who it's for</div>
+    <h2>Built for owners who keep score.</h2>
+    <ul class="who">
+      <li>You know your revenue, but not the numbers that make it.</li>
+      <li>You have a sales team, or you are building one.</li>
+      <li>You want to know next month before it happens.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="register" class="center">
+  <div class="wrap narrow">
+    <div class="eyebrow"><span class="dot"></span>Register free</div>
+    <h2>Save your seat.</h2>
+    <p class="sub">Learn the math your competitors are guessing at. We'll email you the dates and the link.</p>
+    <form id="mmform" name="numbers-mastermind" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return submitMM(event)">
+      <input type="hidden" name="form-name" value="numbers-mastermind">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="two">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Business name<input name="business" autocomplete="organization"></label>
+      </div>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Mobile (for reminders)<input type="tel" name="phone" autocomplete="tel"></label>
+      <button type="submit" class="btn lg" style="margin-top:6px">Register free</button>
+      <span class="micro center">No cost. No credit card.</span>
+    </form>
+    <div id="mmthanks" class="thanks" role="status">
+      <h3>You're in.</h3>
+      <p class="micro">Check your email for the dates and the link. See you live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gray">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">Good questions</div><h2>Before you register</h2></div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. No cost and no credit card.</p></details>
+      <details><summary>How does it work?</summary><p>Four live sessions on four days. Each day builds one piece: your five numbers, your scoreboard, the marketing math and the forecast.</p></details>
+      <details><summary>When are the dates?</summary><p>We email the dates and the link as soon as you register.</p></details>
+      <details><summary>Who is Don Smith?</summary><p>Don is the founder of TrueXpanse and a business coach with 35 years in sales and business. He built the Massive Action Tracker to see these numbers every day.</p></details>
+    </div>
+    <div class="cta-row"><a href="#register" class="btn lg">Register free</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wm" style="font-size:16px">TRUE<span class="x">X</span>PANSE</div>
+  © 2026 TrueXpanse · <a href="https://truexpanse.com">truexpanse.com</a>
+</footer>
+
+<script>
+  function enc(d){ return Object.keys(d).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(d[k]); }).join('&'); }
+  function submitMM(e){
+    e.preventDefault();
+    var f=e.target, btn=f.querySelector('button[type=submit]');
+    btn.disabled=true; btn.textContent='Saving…';
+    var data={'form-name':'numbers-mastermind'};
+    new FormData(f).forEach(function(v,k){ data[k]=v; });
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc(data)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); })
+      .then(function(){
+        f.style.display='none';
+        var t=document.getElementById('mmthanks'); t.style.display='block';
+        t.scrollIntoView({behavior:'smooth',block:'center'});
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent='Register free'; alert('That did not go through. Please try again.'); });
+    return false;
+  }
+</script>
+<!-- First-party pageview beacon → MAT SEO page → Real Traffic. No cookies. -->
+<script>(function(){try{if(navigator.sendBeacon)navigator.sendBeacon('https://truexpansemat.com/api/site-visit',JSON.stringify({t:'a8ab882a77384721',p:location.pathname,s:location.search,r:document.referrer}))}catch(e){}})();</script>
+</body>
+</html>
