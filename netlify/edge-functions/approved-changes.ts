@@ -149,9 +149,32 @@ export function renderPost(tpl: string, p: Post): string {
 export function addCards(html: string, posts: Post[]): string {
   const m = html.match(/<template data-cc-card[^>]*>([\s\S]*?)<\/template>/);
   if (!m || !posts.length) return html;
-  const cards = posts.map((p) => fillTokens(m[1], p).replace('January 1, 2000', niceDate(p.published_at)).replace('2000-01-01', (p.published_at || '').slice(0, 10))).join('');
+  // The card template may sit inside <!-- --> so SEO crawlers never see its /blog/__CC_SLUG__/ link (2026-12-09).
+  const tplInner = m[1].replace(/^\s*<!--/, '').replace(/-->\s*$/, '');
+  const cards = posts.map((p) => fillTokens(tplInner, p).replace('January 1, 2000', niceDate(p.published_at)).replace('2000-01-01', (p.published_at || '').slice(0, 10))).join('');
   return html.replace(/(<span data-cc-cards[^>]*><\/span>)/, (_m, mk) => `${mk}${cards}`);
 }
+// RSS (Don 2026-12-09: "If we haven't had a blog, we need to have an RSS feed"). /rss.xml is a static feed of the
+// hand-built posts; Control Center posts are added in front of them at the <!--cc-items--> marker, newest first.
+const rfc822 = (iso?: string | null) => (iso ? new Date(iso).toUTCString() : new Date().toUTCString());
+const xmlEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function addToRss(xml: string, posts: Post[]): string {
+  const origin = (xml.match(/<link>(https?:\/\/[^/<]+)/) || [])[1];
+  if (!origin || !posts.length) return xml;
+  const items = [...posts].sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || ''))).map((p) => {
+    const link = `${origin}/blog/${p.slug}/`;
+    const img = p.image ? (p.image.startsWith('http') ? p.image : `${origin}${p.image.startsWith('/') ? '' : '/'}${p.image}`) : '';
+    return `<item><title>${xmlEsc(p.seo_title || p.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid>`
+      + `<description>${xmlEsc(p.seo_description || p.summary || '')}</description><pubDate>${rfc822(p.published_at)}</pubDate>`
+      + (img ? `<enclosure url="${xmlEsc(img)}" type="image/${/\.png$/i.test(img) ? 'png' : /\.webp$/i.test(img) ? 'webp' : 'jpeg'}" length="0"/><media:content url="${xmlEsc(img)}" medium="image"/>` : '')
+      + `</item>`;
+  }).join('');
+  const newest = posts.map((p) => p.published_at || '').sort().pop();
+  let out = xml.replace('<!--cc-items-->', () => `<!--cc-items-->${items}`);
+  if (newest) out = out.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/, `<lastBuildDate>${rfc822(newest)}</lastBuildDate>`);
+  return out;
+}
+
 export function addToSitemap(xml: string, posts: Post[]): string {
   const origin = (xml.match(/<loc>(https?:\/\/[^/<]+)/) || [])[1];
   if (!origin || !posts.length) return xml;
@@ -315,13 +338,14 @@ export default async (req: Request, context: Context) => {
   const isManifest = url.pathname === '/site-manifest.json';
   const isSitemap = url.pathname === '/sitemap.xml';
   const isLlms = url.pathname === '/llms.txt';
-  if (res.status !== 200 || (!isHtml && !isManifest && !isSitemap && !isLlms)) return res;
+  const isRss = url.pathname === '/rss.xml';
+  if (res.status !== 200 || (!isHtml && !isManifest && !isSitemap && !isLlms && !isRss)) return res;
   const cardPage = path === '/blog/' || path === '/'; // pages with a <template data-cc-card> strip (homepage added 2026-11-24)
-  const wantsPosts = isManifest || isSitemap || isLlms || cardPage;
+  const wantsPosts = isManifest || isSitemap || isLlms || isRss || cardPage;
   const posts = wantsPosts ? await loadPosts(url.hostname, view) : [];
 
-  const changes = isSitemap || isLlms ? [] : (await loadChanges(url.hostname, view)).filter((c) => isManifest || samePage(c.page_url, path));
-  const imgs = isSitemap || isLlms ? [] : (await loadImages(url.hostname, view)).filter((i) => isManifest || samePage(i.page_url, path));
+  const changes = isSitemap || isLlms || isRss ? [] : (await loadChanges(url.hostname, view)).filter((c) => isManifest || samePage(c.page_url, path));
+  const imgs = isSitemap || isLlms || isRss ? [] : (await loadImages(url.hostname, view)).filter((i) => isManifest || samePage(i.page_url, path));
   const headers = new Headers(res.headers);
   headers.delete('content-length');
   headers.delete('etag');
@@ -337,6 +361,7 @@ export default async (req: Request, context: Context) => {
   if (isManifest) return new Response(applyToManifest(body, changes, posts, imgs), { status: 200, headers });
   if (isSitemap) return new Response(addToSitemap(body, posts), { status: 200, headers });
   if (isLlms) return new Response(addToLlms(body, posts), { status: 200, headers });
+  if (isRss) { headers.set('content-type', 'application/rss+xml; charset=utf-8'); return new Response(addToRss(body, posts), { status: 200, headers }); }
   const previewId = isHtml ? url.searchParams.get('cc_preview') : null;
   const preview = previewId ? await loadPreview(previewId, url.hostname) : null;
   const showPreview = !!preview && samePage(preview.page_url, path);
